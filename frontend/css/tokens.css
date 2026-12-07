@@ -1,0 +1,22 @@
+/* Till Design Tokens — Teal, Amber & Receipt-Paper Visual System */
+:root {
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --touch-min: 44px;
+  --shadow-sm: 0 2px 6px rgba(10, 28, 30, 0.06);
+  --shadow-md: 0 10px 30px rgba(10, 28, 30, 0.10);
+  --shadow-lg: 0 20px 60px rgba(8, 20, 22, 0.35);
+
+  /* Receipt paper surface (stays crisp thermal-paper colored in both themes) */
+  --paper-bg: #fffef9;
+  --paper-ink: #1c2528;
+  --paper-mute: #576669;
+  --paper-line: #b9c2c3;
+}

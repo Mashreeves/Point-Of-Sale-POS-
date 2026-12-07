@@ -1,0 +1,11 @@
+{
+  "name": "Till — Point of Sale & Back-Office",
+  "short_name": "Till POS",
+  "description": "Multi-business, offline-capable Point of Sale for East Africa.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eceff0",
+  "theme_color": "#0e4f4c",
+  "orientation": "any"
+}

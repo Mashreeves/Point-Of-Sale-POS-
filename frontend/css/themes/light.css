@@ -1,0 +1,24 @@
+/* Light Theme (WCAG AA contrast verified) */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #152429;
+  --mute: #516367;
+  --bg: #eceff0;
+  --bg-elevated: #dfe6e7;
+  --card: #ffffff;
+  --line: #cfd8da;
+  --teal: #0e4f4c;
+  --teal-hover: #0a3d3b;
+  --teal-soft: rgba(14, 79, 76, 0.10);
+  --header-bg: #0e4f4c;
+  --header-on: #ffffff;
+  --on: #ffffff;
+  --amber: #f0b03a;
+  --amber-ink: #6b4300;
+  --amber-soft: rgba(240, 176, 58, 0.18);
+  --red: #b93822;
+  --red-soft: rgba(185, 56, 34, 0.11);
+  --ok: #216e3e;
+  --ok-soft: rgba(33, 110, 62, 0.12);
+}

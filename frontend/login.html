@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in — Till POS</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/themes/light.css">
+  <link rel="stylesheet" href="/css/themes/dark.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <main class="auth-screen">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-top-row">
+        <p class="auth-mark">Till</p>
+        <div style="display:flex;gap:6px">
+          <button type="button" id="login-lang-btn" class="alt-btn mini-btn" aria-label="Switch language">EN</button>
+          <button type="button" id="login-theme-btn" class="alt-btn mini-btn" aria-label="Switch theme">Auto</button>
+        </div>
+      </div>
+
+      <h1 id="login-heading">Sign in to Till</h1>
+      <p id="login-subtitle" class="auth-sub">Fast, auditable point of sale and back-office.</p>
+
+      <div id="device-status-banner" class="device-badge" hidden></div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Sign-in method">
+        <button type="button" role="tab" id="tab-password" aria-selected="true" class="on">Password</button>
+        <button type="button" role="tab" id="tab-pin" aria-selected="false">Cashier PIN</button>
+      </div>
+
+      <form id="password-login-form" class="form-stack" novalidate>
+        <label class="field" id="slug-field" hidden>
+          <span id="lbl-slug">Business ID</span>
+          <input id="pwd-slug" name="business_slug" autocomplete="organization" autocapitalize="off" spellcheck="false" placeholder="e.g. simba-mart">
+        </label>
+        <label class="field">
+          <span id="lbl-pwd-user">Username</span>
+          <input id="pwd-username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span id="lbl-pwd-pass">Password</span>
+          <input id="pwd-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <div id="pwd-error"></div>
+        <button type="submit" id="pwd-submit" class="go">Sign in</button>
+      </form>
+
+      <form id="pin-login-form" class="form-stack" hidden novalidate>
+        <label class="field">
+          <span id="lbl-pin-user">Username</span>
+          <input id="pin-username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span id="lbl-pin-code">PIN (4–6 digits)</span>
+          <input id="pin-code" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required>
+        </label>
+        <div id="pin-keypad"></div>
+        <div id="pin-error"></div>
+        <button type="submit" id="pin-submit" class="go">Sign in with PIN</button>
+      </form>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

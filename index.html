@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Till – Point of Sale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login-screen" class="auth-screen" aria-labelledby="login-title">
+    <div class="auth-card">
+      <p class="auth-mark">Till</p>
+      <h1 id="login-title">Sign in to the till</h1>
+      <p class="auth-sub">Enter your username and PIN to start selling.</p>
+      <form id="login-form" class="auth-form" novalidate>
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+        <label for="login-pin">PIN</label>
+        <input id="login-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="go auth-submit">Sign in</button>
+      </form>
+      <p class="auth-hint">Test accounts: owner/1234, manager/2345, cashier/3456</p>
+    </div>
+  </section>
+
+  <section id="lock-screen" class="auth-screen lock-screen" aria-labelledby="lock-title" hidden>
+    <div class="auth-card">
+      <p class="auth-mark">Till</p>
+      <h2 id="lock-title">Till locked</h2>
+      <p class="auth-sub">Signed in as <strong id="lock-user-name"></strong>. Enter your PIN to continue.</p>
+      <form id="unlock-form" class="auth-form" novalidate>
+        <label for="unlock-pin">PIN</label>
+        <input id="unlock-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <p id="unlock-error" class="form-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="go auth-submit">Unlock</button>
+      </form>
+      <button id="switch-user-btn" class="ghost auth-switch" type="button">Switch user</button>
+    </div>
+  </section>
+
+  <div id="app-shell" hidden>
+    <header class="top">
+      <b class="brand">Till</b>
+      <nav id="tabs" aria-label="Sections">
+        <button data-v="sell" class="on">Sell</button>
+        <button data-v="stock">Stock</button>
+        <button data-v="sales">Sales</button>
+        <button data-v="settings">Settings</button>
+      </nav>
+      <div class="who">
+        <span id="who-name" class="who-name"></span>
+        <span id="who-role" class="who-role"></span>
+        <button id="logout-btn" class="top-btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="sell" class="view on">
+        <div class="shelf">
+          <div class="bar">
+            <input id="q" type="search" placeholder="Search, scan barcode, or type 5* to set quantity" autocomplete="off" aria-label="Search items">
+            <div id="cats" role="group" aria-label="Categories"></div>
+          </div>
+          <div id="grid" aria-label="Products" aria-live="polite"></div>
+          <div id="my-sales" class="my-sales" hidden>
+            <div class="my-sales-head">
+              <div>
+                <h2>My sales today</h2>
+                <p id="my-sales-summary" class="my-sales-summary"></p>
+              </div>
+            </div>
+            <div class="wrap my-sales-wrap">
+              <table>
+                <thead><tr><th>Receipt</th><th>Time</th><th>Items</th><th>Method</th><th class="n">Total</th><th></th></tr></thead>
+                <tbody id="my-sales-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <aside class="slip" aria-label="Current sale">
+          <div class="slip-top">
+            <h2 id="saleno">Sale</h2>
+            <div class="slip-actions">
+              <button id="hold-sale" class="mini-btn" type="button">Hold</button>
+              <button id="recall-sale" class="mini-btn" type="button">Recall <span id="held-count" class="count-pill">0</span></button>
+            </div>
+          </div>
+          <ul id="lines"></ul>
+          <div class="sums">
+            <div class="disc-row">
+              <label for="disc">Discount</label>
+              <div class="disc-controls">
+                <select id="disc-type" aria-label="Discount type">
+                  <option value="amount">KSh</option>
+                  <option value="percent">%</option>
+                </select>
+                <input id="disc" type="number" min="0" value="0" inputmode="decimal">
+              </div>
+            </div>
+            <p><span>Subtotal</span><span id="sub"></span></p>
+            <p id="disc-line" class="muted-line"><span>Discount</span><span id="disc-amt">KSh 0</span></p>
+            <p id="tax-line" class="muted-line" hidden><span>VAT</span><span id="tax-amt"></span></p>
+            <p class="grand"><span>Total</span><span id="tot"></span></p>
+          </div>
+          <div class="seg seg-4" id="pay" role="group" aria-label="Payment method">
+            <button data-p="cash" class="on" type="button">Cash</button>
+            <button data-p="mpesa" type="button">M-Pesa</button>
+            <button data-p="split" type="button">Split</button>
+            <button data-p="credit" type="button">Credit</button>
+          </div>
+          <button id="charge" class="go" disabled type="button">Charge</button>
+          <button id="clear" class="ghost" type="button">Clear sale</button>
+        </aside>
+      </section>
+
+      <section id="stock" class="view">
+        <div class="stock-toolbar">
+          <div>
+            <h2 class="section-title">Inventory</h2>
+            <p class="section-sub">Manage products, stock, purchases, and counts.</p>
+          </div>
+          <div class="stock-toolbar-actions">
+            <button id="stock-export" class="alt-btn" type="button">Export CSV</button>
+            <label class="alt-btn file-btn">Import CSV<input id="stock-import" type="file" accept=".csv,text/csv" hidden></label>
+            <button id="stock-take-btn" class="alt-btn" type="button">Stock take</button>
+            <button id="stock-purchase-btn" class="go small-go" type="button">Receive purchase</button>
+          </div>
+        </div>
+
+        <div class="stock-panels">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Low stock</h3>
+              <button id="low-stock-purchase" class="mini-btn" type="button">Create purchase</button>
+            </div>
+            <div id="low-stock-list" class="panel-list"></div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Expiring soon</h3>
+              <span class="muted">Next 30 days</span>
+            </div>
+            <div id="expiring-list" class="panel-list"></div>
+          </div>
+        </div>
+
+        <details class="panel-card add-panel" open>
+          <summary>Add product</summary>
+          <form id="add" class="add-grid" novalidate>
+            <label class="field"><span>Item name</span><input name="name" required></label>
+            <label class="field"><span>Barcode</span><input name="barcode" required></label>
+            <label class="field"><span>Category</span><input name="category" required></label>
+            <label class="field"><span>Unit</span>
+              <select name="unit">
+                <option value="piece">piece</option>
+                <option value="kg">kg</option>
+                <option value="litre">litre</option>
+              </select>
+            </label>
+            <label class="field"><span>Buying price (KSh)</span><input name="buyingPrice" type="number" min="0" step="1" inputmode="numeric" value="0"></label>
+            <label class="field"><span>Selling price (KSh)</span><input name="price" type="number" min="1" step="1" inputmode="numeric" required></label>
+            <label class="field"><span>Stock</span><input name="stock" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+            <label class="field"><span>Reorder level</span><input name="reorderLevel" type="number" min="0" step="1" inputmode="numeric" value="5"></label>
+            <label class="field"><span>Expiry date (optional)</span><input name="expiryDate" type="date"></label>
+            <label class="field"><span>Supplier (optional)</span><input name="supplier"></label>
+            <label class="field field-wide"><span>Image (optional)</span><input name="image" type="file" accept="image/*"></label>
+            <div class="field field-wide add-actions">
+              <button class="go" type="submit">Add product</button>
+              <p id="stock-error" class="form-error" role="alert" aria-live="polite"></p>
+            </div>
+          </form>
+        </details>
+
+        <div class="wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Barcode</th><th>Category</th><th>Unit</th><th class="n">Buy</th><th class="n">Sell</th><th class="n">Stock</th><th>Expiry</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="stock-panels stock-panels-bottom">
+          <div class="panel-card">
+            <div class="panel-head"><h3>Recent stock movements</h3></div>
+            <div class="wrap tight-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>Item</th><th>Type</th><th class="n">Change</th><th class="n">Stock</th><th>Reason</th></tr></thead>
+                <tbody id="movement-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-head"><h3>Recent purchases</h3></div>
+            <div class="wrap tight-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>Supplier</th><th>Items</th><th class="n">Total cost</th></tr></thead>
+                <tbody id="purchase-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="customers" class="view">
+        <div class="stock-toolbar">
+          <div>
+            <h2 class="section-title">Customers &amp; credit</h2>
+            <p class="section-sub">Track customer balances, credit limits, and repayments.</p>
+          </div>
+          <button id="customer-add-btn" class="go small-go" type="button">Add customer</button>
+        </div>
+
+        <div class="wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>Phone</th><th class="n">Balance owed</th><th class="n">Credit limit</th><th class="n">Available</th><th></th></tr></thead>
+            <tbody id="customer-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-card" style="margin-top:16px">
+          <div class="panel-head">
+            <h3>Selected customer</h3>
+            <span id="customer-detail-name" class="muted">Select a customer to view history and statement.</span>
+          </div>
+          <div class="stock-panels" style="margin-top:0">
+            <div>
+              <h4 style="margin:0 0 8px;font-size:15px">Credit sales</h4>
+              <div class="wrap tight-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Receipt</th><th>Status</th><th class="n">Total</th></tr></thead>
+                  <tbody id="customer-sales-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px;font-size:15px">Repayments</h4>
+              <div class="wrap tight-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Method</th><th class="n">Amount</th><th class="n">Balance</th></tr></thead>
+                  <tbody id="customer-payments-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sales" class="view">
+        <div id="stats" class="stats"></div>
+        <div class="wrap">
+          <table>
+            <thead><tr><th>Receipt</th><th>Time</th><th>Cashier</th><th>Items</th><th>Method</th><th>Status</th><th class="n">Total</th><th></th></tr></thead>
+            <tbody id="hist"></tbody>
+          </table>
+        </div>
+        <button id="reset" class="ghost" type="button">Reset test data</button>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="settings-grid">
+          <form id="settings-form" class="settings-card" novalidate>
+            <h2>Shop profile</h2>
+            <p class="muted">These details appear on receipts.</p>
+            <label for="set-shop-name">Shop name</label>
+            <input id="set-shop-name" name="shopName" required>
+            <label for="set-address">Address</label>
+            <input id="set-address" name="address" placeholder="e.g. Market Road, Nakuru">
+            <label for="set-phone">Phone</label>
+            <input id="set-phone" name="phone" placeholder="07XXXXXXXX">
+            <label for="set-kra">KRA PIN / Tax number</label>
+            <input id="set-kra" name="kraPin" placeholder="A012345678Z">
+            <label for="set-footer">Receipt footer</label>
+            <input id="set-footer" name="receiptFooter" placeholder="Thank you. Karibu again.">
+            <p id="settings-error" class="form-error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="go">Save settings</button>
+          </form>
+
+          <form id="vat-form" class="settings-card" novalidate>
+            <h2>Tax (VAT)</h2>
+            <p class="muted">Optional. When enabled, VAT is shown on the receipt (prices treated as VAT-inclusive).</p>
+            <label class="check-row"><input id="set-vat-enabled" type="checkbox"> Enable VAT</label>
+            <label for="set-vat-rate">VAT rate (%)</label>
+            <input id="set-vat-rate" type="number" min="0" max="100" step="0.01" value="16" inputmode="decimal">
+            <p id="vat-error" class="form-error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="go">Save VAT settings</button>
+          </form>
+
+          <div id="users-card" class="settings-card settings-card-wide">
+            <div class="panel-head">
+              <div>
+                <h2>Users</h2>
+                <p class="muted">Owner only. Create staff accounts and control who can use the till.</p>
+              </div>
+            </div>
+
+            <div class="wrap tight-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th></th></tr></thead>
+                <tbody id="user-rows"></tbody>
+              </table>
+            </div>
+
+            <details class="add-panel user-add-panel">
+              <summary>Add user</summary>
+              <form id="user-add-form" class="user-form" novalidate>
+                <label class="field"><span>Name</span><input id="user-name" name="name" autocomplete="off" required></label>
+                <label class="field"><span>Username</span><input id="user-username" name="username" autocapitalize="off" spellcheck="false" autocomplete="off" required></label>
+                <label class="field"><span>Role</span>
+                  <select id="user-role" name="role">
+                    <option value="cashier">Cashier</option>
+                    <option value="manager">Manager</option>
+                    <option value="owner">Owner</option>
+                  </select>
+                </label>
+                <label class="field"><span>PIN (4-6 digits)</span><input id="user-pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" required></label>
+                <div class="field user-form-actions">
+                  <button type="submit" class="go small-go">Add user</button>
+                  <p id="user-form-error" class="form-error" role="alert" aria-live="polite"></p>
+                </div>
+              </form>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlg-title"><div id="dbody"></div></dialog>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+from django.apps import AppConfig
+
+
+class CustomersConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "backend.apps.customers"
+    label = "customers"
+    verbose_name = "Customers, Credit & Loyalty"

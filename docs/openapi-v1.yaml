@@ -1,0 +1,1626 @@
+openapi: 3.0.3
+info:
+  title: Till POS & Back-Office API
+  version: 1.0.0
+  description: Multi-tenant, multi-branch Point-of-Sale and ERP-lite REST API (/api/v1/).
+    All monetary fields use exact fixed-point decimal strings.
+paths:
+  /api/v1/audit-logs/:
+    get:
+      operationId: audit_logs_list
+      tags:
+      - audit-logs
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/v1/auth/device-status/:
+    get:
+      operationId: auth_device_status
+      description: Public pre-login check allowing enrolled counter browsers to display
+        Cashier PIN login.
+      tags:
+      - auth
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_password_login
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout
+      tags:
+      - auth
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/override-token/:
+    post:
+      operationId: auth_supervisor_override_token
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupervisorOverrideRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupervisorOverrideRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupervisorOverrideRequestRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/pin-login/:
+    post:
+      operationId: auth_pin_login
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PinLoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PinLoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PinLoginRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_token_refresh
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/unlock/:
+    post:
+      operationId: auth_unlock
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnlockRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UnlockRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UnlockRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/branches/:
+    get:
+      operationId: branches_list
+      tags:
+      - branches
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: branches_create
+      tags:
+      - branches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BranchRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+  /api/v1/branches/{public_id}/:
+    get:
+      operationId: branches_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - branches
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+    patch:
+      operationId: branches_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - branches
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBranchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBranchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBranchRequest'
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+  /api/v1/devices/:
+    get:
+      operationId: devices_list
+      tags:
+      - devices
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/devices/{public_id}/revoke/:
+    post:
+      operationId: devices_revoke
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisteredDevice'
+          description: ''
+  /api/v1/devices/enroll/:
+    post:
+      operationId: devices_enroll
+      tags:
+      - devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceEnrollRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeviceEnrollRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeviceEnrollRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/health/:
+    get:
+      operationId: system_health_check
+      tags:
+      - health
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/permissions/:
+    get:
+      operationId: permissions_list
+      tags:
+      - permissions
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/registers/:
+    get:
+      operationId: registers_list
+      tags:
+      - registers
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: registers_create
+      tags:
+      - registers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+          description: ''
+  /api/v1/registers/{public_id}/:
+    patch:
+      operationId: registers_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - registers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRegisterRequest'
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+          description: ''
+  /api/v1/roles/:
+    get:
+      operationId: roles_list
+      tags:
+      - roles
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: roles_create
+      tags:
+      - roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RoleWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RoleWriteRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/roles/{public_id}/:
+    patch:
+      operationId: roles_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - roles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRoleWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRoleWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRoleWriteRequest'
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/tenant/profile/:
+    get:
+      operationId: tenant_profile_retrieve
+      tags:
+      - tenant
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantProfile'
+          description: ''
+    patch:
+      operationId: tenant_profile_partial_update
+      tags:
+      - tenant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTenantProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTenantProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTenantProfileRequest'
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantProfile'
+          description: ''
+  /api/v1/tenant/settings/:
+    get:
+      operationId: tenant_settings_retrieve
+      tags:
+      - tenant
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+    patch:
+      operationId: tenant_settings_partial_update
+      tags:
+      - tenant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessSettingsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessSettingsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBusinessSettingsRequest'
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BusinessSettings'
+          description: ''
+  /api/v1/users/:
+    get:
+      operationId: users_list
+      tags:
+      - users
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: users_create
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffUserCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StaffUserCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StaffUserCreateRequest'
+        required: true
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffUser'
+          description: ''
+  /api/v1/users/{public_id}/:
+    get:
+      operationId: users_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - users
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffUser'
+          description: ''
+    patch:
+      operationId: users_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStaffUserUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStaffUserUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStaffUserUpdateRequest'
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffUser'
+          description: ''
+  /api/v1/users/{public_id}/unlock/:
+    post:
+      operationId: users_unlock_account
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - users
+      security:
+      - BearerAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffUser'
+          description: ''
+components:
+  schemas:
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        action:
+          type: string
+          maxLength: 80
+        entity_type:
+          type: string
+          maxLength: 64
+        entity_id:
+          type: string
+          maxLength: 64
+        actor_username:
+          type: string
+          readOnly: true
+          default: system
+        actor_name:
+          type: string
+          readOnly: true
+          default: System
+        approver_username:
+          type: string
+          readOnly: true
+          nullable: true
+        branch_code:
+          type: string
+          readOnly: true
+          nullable: true
+        device_name:
+          type: string
+          readOnly: true
+          nullable: true
+        ip_address:
+          type: string
+          maxLength: 64
+        request_id:
+          type: string
+          maxLength: 64
+        before_state: {}
+        after_state: {}
+        reason:
+          type: string
+          maxLength: 255
+        prev_hash:
+          type: string
+          maxLength: 64
+        entry_hash:
+          type: string
+          maxLength: 64
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor_name
+      - actor_username
+      - approver_username
+      - branch_code
+      - created_at
+      - device_name
+      - entity_id
+      - entity_type
+      - entry_hash
+      - id
+      - prev_hash
+    Branch:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 24
+        name:
+          type: string
+          maxLength: 160
+        address:
+          type: string
+          maxLength: 255
+        phone:
+          type: string
+          maxLength: 32
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        timezone:
+          type: string
+          maxLength: 64
+        enabled_modules_override:
+          nullable: true
+        resolved_modules:
+          type: object
+          additionalProperties:
+            type: boolean
+          readOnly: true
+        receipt_header:
+          type: string
+          maxLength: 255
+        receipt_footer:
+          type: string
+          maxLength: 255
+        etims_bhf_id:
+          type: string
+          maxLength: 16
+        is_main:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - id
+      - name
+      - resolved_modules
+    BranchRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        address:
+          type: string
+          maxLength: 255
+        phone:
+          type: string
+          maxLength: 32
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        enabled_modules_override:
+          nullable: true
+        receipt_header:
+          type: string
+          maxLength: 255
+        receipt_footer:
+          type: string
+          maxLength: 255
+        etims_bhf_id:
+          type: string
+          maxLength: 16
+        is_main:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+    BusinessSettings:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        branch_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        vat_enabled:
+          type: boolean
+        tax_inclusive_pricing:
+          type: boolean
+        default_vat_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+        allow_negative_stock_online:
+          type: boolean
+        inactivity_lock_seconds:
+          type: integer
+          maximum: 7200
+          minimum: 30
+        max_cashier_discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+        loyalty_enabled:
+          type: boolean
+        loyalty_earn_per_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        loyalty_point_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        low_stock_default_threshold:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+      required:
+      - branch_id
+      - id
+    BusinessTypeEnum:
+      enum:
+      - RETAIL
+      - PHARMACY
+      - HOSPITALITY
+      - SERVICES
+      - AGENCY
+      type: string
+      description: |-
+        * `RETAIL` - Retail / Supermarket / Hardware / Wholesale
+        * `PHARMACY` - Pharmacy / Chemist / Agrovet
+        * `HOSPITALITY` - Restaurant / Bar / Cafe
+        * `SERVICES` - Salon / Spa / Services
+        * `AGENCY` - Mobile Money / Airtime / Agency Shop
+    DeviceEnrollRequest:
+      type: object
+      properties:
+        register_id:
+          type: string
+          format: uuid
+        device_name:
+          type: string
+          minLength: 1
+          maxLength: 120
+      required:
+      - device_name
+      - register_id
+    PasswordLoginRequest:
+      type: object
+      properties:
+        business_slug:
+          type: string
+          maxLength: 80
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+        password:
+          type: string
+          minLength: 1
+          maxLength: 256
+        branch_id:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - password
+      - username
+    PatchedBranchRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        address:
+          type: string
+          maxLength: 255
+        phone:
+          type: string
+          maxLength: 32
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        enabled_modules_override:
+          nullable: true
+        receipt_header:
+          type: string
+          maxLength: 255
+        receipt_footer:
+          type: string
+          maxLength: 255
+        etims_bhf_id:
+          type: string
+          maxLength: 16
+        is_main:
+          type: boolean
+        is_active:
+          type: boolean
+    PatchedBusinessSettingsRequest:
+      type: object
+      properties:
+        vat_enabled:
+          type: boolean
+        tax_inclusive_pricing:
+          type: boolean
+        default_vat_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+        allow_negative_stock_online:
+          type: boolean
+        inactivity_lock_seconds:
+          type: integer
+          maximum: 7200
+          minimum: 30
+        max_cashier_discount_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+        loyalty_enabled:
+          type: boolean
+        loyalty_earn_per_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        loyalty_point_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        low_stock_default_threshold:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,4})?$
+    PatchedRegisterRequest:
+      type: object
+      properties:
+        branch_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        receipt_prefix:
+          type: string
+          minLength: 1
+          maxLength: 16
+        allow_offline_sales:
+          type: boolean
+        is_active:
+          type: boolean
+    PatchedRoleWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        description:
+          type: string
+          default: ''
+          maxLength: 255
+        capabilities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+    PatchedStaffUserUpdateRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 140
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          maxLength: 32
+        role_id:
+          type: string
+          format: uuid
+        password:
+          type: string
+          maxLength: 256
+        pin:
+          type: string
+          pattern: ^\d{4,6}$
+        all_branches:
+          type: boolean
+        branch_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        max_discount_pct_override:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+          nullable: true
+        is_active:
+          type: boolean
+    PatchedTenantProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        legal_name:
+          type: string
+          maxLength: 200
+        business_type:
+          $ref: '#/components/schemas/BusinessTypeEnum'
+        enabled_modules: {}
+        currency_code:
+          type: string
+          minLength: 1
+          maxLength: 3
+        cash_rounding_step:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        kra_pin:
+          type: string
+          maxLength: 32
+        phone:
+          type: string
+          maxLength: 32
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        address:
+          type: string
+          maxLength: 255
+        default_timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+        receipt_footer:
+          type: string
+          maxLength: 255
+    PinLoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+        pin:
+          type: string
+          minLength: 1
+          pattern: ^\d{4,6}$
+      required:
+      - pin
+      - username
+    Register:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        branch_public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        branch_name:
+          type: string
+          readOnly: true
+        code:
+          type: string
+          maxLength: 24
+        name:
+          type: string
+          maxLength: 120
+        receipt_prefix:
+          type: string
+          maxLength: 16
+        allow_offline_sales:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - branch_name
+      - branch_public_id
+      - code
+      - id
+      - name
+    RegisterRequest:
+      type: object
+      properties:
+        branch_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        receipt_prefix:
+          type: string
+          minLength: 1
+          maxLength: 16
+        allow_offline_sales:
+          type: boolean
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+    RegisteredDevice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        device_uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        device_name:
+          type: string
+          maxLength: 120
+        branch_id:
+          type: string
+          format: uuid
+          readOnly: true
+        branch_name:
+          type: string
+          readOnly: true
+        register_id:
+          type: string
+          format: uuid
+          readOnly: true
+        register_code:
+          type: string
+          readOnly: true
+        register_name:
+          type: string
+          readOnly: true
+        enrolled_by_name:
+          type: string
+          readOnly: true
+        last_seen_at:
+          type: string
+          format: date-time
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - branch_id
+      - branch_name
+      - created_at
+      - device_name
+      - device_uuid
+      - enrolled_by_name
+      - id
+      - register_code
+      - register_id
+      - register_name
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        description:
+          type: string
+          maxLength: 255
+        is_system_role:
+          type: boolean
+          readOnly: true
+        capabilities:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - capabilities
+      - code
+      - id
+      - is_system_role
+      - name
+    RoleWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        description:
+          type: string
+          default: ''
+          maxLength: 255
+        capabilities:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 80
+      required:
+      - capabilities
+      - name
+    StaffUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        username:
+          type: string
+          maxLength: 64
+        full_name:
+          type: string
+          maxLength: 140
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          maxLength: 32
+        role:
+          type: string
+          readOnly: true
+          default: ''
+        role_name:
+          type: string
+          readOnly: true
+          default: ''
+        role_id:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        all_branches:
+          type: boolean
+        branch_ids:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        max_discount_pct_override:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+          nullable: true
+        has_pin:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+        is_locked:
+          type: boolean
+          readOnly: true
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - branch_ids
+      - created_at
+      - full_name
+      - has_pin
+      - id
+      - is_locked
+      - role
+      - role_id
+      - role_name
+      - username
+    StaffUserCreateRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          pattern: ^[a-zA-Z0-9._-]{2,64}$
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 140
+        email:
+          type: string
+          format: email
+          default: ''
+        phone:
+          type: string
+          default: ''
+          maxLength: 32
+        role_id:
+          type: string
+          format: uuid
+        password:
+          type: string
+          maxLength: 256
+        pin:
+          type: string
+          pattern: ^\d{4,6}$
+        all_branches:
+          type: boolean
+          default: false
+        branch_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        max_discount_pct_override:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,3})?$
+          nullable: true
+      required:
+      - full_name
+      - role_id
+      - username
+    SupervisorOverrideRequestRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+        pin:
+          type: string
+          minLength: 1
+          pattern: ^\d{4,6}$
+        capability:
+          type: string
+          minLength: 1
+          maxLength: 80
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - capability
+      - pin
+      - reason
+      - username
+    TenantProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        legal_name:
+          type: string
+          maxLength: 200
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        business_type:
+          $ref: '#/components/schemas/BusinessTypeEnum'
+        enabled_modules: {}
+        resolved_modules:
+          type: object
+          additionalProperties:
+            type: boolean
+          readOnly: true
+        currency_code:
+          type: string
+          maxLength: 3
+        cash_rounding_step:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        kra_pin:
+          type: string
+          maxLength: 32
+        phone:
+          type: string
+          maxLength: 32
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        address:
+          type: string
+          maxLength: 255
+        default_timezone:
+          type: string
+          maxLength: 64
+        receipt_footer:
+          type: string
+          maxLength: 255
+      required:
+      - business_type
+      - id
+      - name
+      - resolved_modules
+      - slug
+    UnlockRequest:
+      type: object
+      properties:
+        pin:
+          type: string
+          minLength: 1
+          maxLength: 256
+      required:
+      - pin
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

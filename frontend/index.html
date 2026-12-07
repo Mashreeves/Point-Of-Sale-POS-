@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Till — Point of Sale &amp; Back-Office</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/themes/light.css">
+  <link rel="stylesheet" href="/css/themes/dark.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/print-80mm.css">
+</head>
+<body>
+  <a href="#workspace-view" class="skip-link">Skip to main content</a>
+
+  <section id="lock-screen" class="auth-screen lock-overlay" aria-labelledby="lock-title" hidden>
+    <div class="auth-card">
+      <p class="auth-mark">Till</p>
+      <h2 id="lock-title">Till locked</h2>
+      <p id="lock-subtitle" class="auth-sub"></p>
+      <form id="unlock-form" class="form-stack" novalidate>
+        <label class="field">
+          <span id="lbl-unlock-pin">PIN</span>
+          <input id="unlock-pin" type="password" inputmode="numeric" maxlength="64" autocomplete="current-password" required>
+        </label>
+        <div id="unlock-keypad"></div>
+        <div id="unlock-error"></div>
+        <button type="submit" id="unlock-submit" class="go">Unlock till</button>
+      </form>
+      <button type="button" id="switch-user-btn" class="ghost-btn" style="width:100%;margin-top:8px">Switch user</button>
+    </div>
+  </section>
+
+  <div id="app-shell" hidden>
+    <header class="top-header">
+      <div class="brand-group">
+        <span class="brand">Till</span>
+        <span id="header-biz-badge" class="biz-badge"></span>
+      </div>
+
+      <nav id="nav-tabs" class="nav-tabs" aria-label="Main navigation"></nav>
+
+      <div class="header-controls">
+        <label class="sr-only" for="branch-switcher">Active branch</label>
+        <select id="branch-switcher" class="header-select" aria-label="Active branch" hidden></select>
+
+        <span id="sync-status-pill" class="sync-pill" role="status" aria-live="polite">
+          <span class="sync-dot"></span>
+          <span id="sync-status-text">Online</span>
+        </span>
+
+        <button type="button" id="theme-toggle-btn" class="top-btn" aria-label="Toggle color theme">Theme: Auto</button>
+        <button type="button" id="lang-toggle-btn" class="top-btn" aria-label="Toggle language">EN</button>
+
+        <div class="who-pill">
+          <strong id="who-name"></strong>
+          <span id="who-role" class="role-chip"></span>
+        </div>
+
+        <button type="button" id="lock-btn" class="top-btn">Lock</button>
+        <button type="button" id="logout-btn" class="top-btn">Log out</button>
+      </div>
+    </header>
+
+    <main id="workspace-view" class="workspace-main" tabindex="-1"></main>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <div id="dbody"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
